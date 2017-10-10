@@ -18,6 +18,22 @@ var stub = StubRequest(method: .GET, urlMatcher: RegexMatcher(regex: regex))
 stub.response = StubResponse(statusCode: 404)
 Hippolyte.shared.add(stubbedRequest: stub)
 ```
+
+Hippolyte also comes with Builder classes for both stubbed requests and responses which read quite nicely:
+```swift
+func testStub() {
+    let response = StubResponse.Builder()
+        .stubResponse(withStatusCode: 204)
+        .addHeader(withKey: "X-Foo", value: "Bar")
+        .build()
+    let request = StubRequest.Builder()
+        .stubRequest(withMethod: .GET, url: URL(string: "http://www.apple.com")!)
+        .addResponse(response)
+        .build()
+    // More code
+}
+```
+
 This also highlights a difference over more fine grained control what type of request you want to match: You control which method is matched and also how to match URLs. Either use a fixed URL or a regular expression if you're stubbing different endpoints.
 
 [StubResponse](https://github.com/JanGorman/Hippolyte/blob/master/Hippolyte/StubResponse.swift) can return any status code you need to test, different types of headers, etc.
